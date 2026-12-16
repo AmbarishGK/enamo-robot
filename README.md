@@ -8,17 +8,33 @@ The goal of this repo is to learn. Every part is built step by step, so that I (
 
 A strandbeest is a walking machine that uses the Jansen linkage. A turning crank moves a set of rods, and the foot traces a path that looks like walking. No leg motors, just one crank per side.
 
-This version uses:
+It is built in simulation first (MuJoCo), then for real with:
 
-- ESP32 board as the brain
+- ESP32 board
 - Two geared DC motors with encoders (one per side, for steering)
 - TB6612FNG motor driver
 - 2S LiPo battery with a buck converter for 5 V
 - 3D printed legs and frame
 
+## Folder layout
+
+```
+docs/                  roadmap and notes
+robots/strandbeest/
+  sim/                 MuJoCo model
+  hardware/            CAD, print files, wiring
+  firmware/            ESP32 code
+control/               controllers, shared by sim and real
+backends/
+  sim/                 runs the robot in MuJoCo
+  real/                talks to the ESP32
+```
+
+The same controller code drives both the sim and the real robot. Why this helps is explained in the roadmap.
+
 ## Status
 
-Just started. Nothing is built yet.
+Just started. Folders are empty except for a short README in each.
 
 ## How to follow along
 
