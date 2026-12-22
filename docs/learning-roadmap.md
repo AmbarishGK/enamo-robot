@@ -73,11 +73,11 @@ To make this work, the ESP32 firmware stays small: set motor speeds, read encode
 
 ## Step 5. Full walker in sim
 
-- **Build:** one side with three legs on one crank at 120 degrees, then both sides on a body, standing on a floor, with one motor per side.
-- **Learn:** phase offset, why 120 degrees, contact and friction in MuJoCo, and how the load on the motor changes over one turn.
+- **Build:** one side with six legs: three mirrored pairs (one leg facing front, one facing back) on one crank, with the three crank throws 120 degrees apart. Then both sides on a body, standing on a floor, with one motor per side. That makes 12 legs in total.
+- **Learn:** phase offset, why 120 degrees, why the legs come in mirrored pairs, contact and friction in MuJoCo, and how the load on the motor changes over one turn.
 - **Read:** go back to the Wikipedia and JavaLab pages and look at multi-leg setups.
-- **Check:** with both motors at the same speed it walks forward. With one side faster it turns. Plot motor torque over a few turns.
-- **Questions:** Why does the torque go up and down during one turn? What happens if the floor friction is too low? Is the torque inside what your real motor can give (step 1)?
+- **Check:** first try three legs per side all facing the same way and watch it rock or tip. Then use the mirrored pairs and check that, at every crank angle, each side has a foot on the ground both in front of and behind the crank. With both motors at the same speed it walks forward. With one side faster it turns. Plot motor torque over a few turns. At 1.5 times the holy numbers (in mm), the walker should come out about 19 cm tall and 32 cm long.
+- **Questions:** Why does a single row of legs facing one way tip? Why does the torque go up and down during one turn? What happens if the floor friction is too low? Is the torque inside what your real motor can give (step 1)?
 
 ## Step 6. Robot interface, sim backend, first controller
 
@@ -131,9 +131,9 @@ To make this work, the ESP32 firmware stays small: set motor speeds, read encode
 - **Check:** turn the crank by hand a full turn with no binding. The foot path looks like the sim.
 - **Questions:** What hole size did you use for M3 and why? Where did the leg bend or bind first, and does the sim show any stress there?
 
-## Step 12. One side: three legs on one crank
+## Step 12. One side: three mirrored pairs on one crank
 
-- **Build:** three printed legs on one crankshaft at 120 degrees, driven by one motor.
+- **Build:** six printed legs (three mirrored pairs) on one crankshaft with throws 120 degrees apart, driven by one motor.
 - **Learn:** how the motor shaft (4 mm D-flat) connects to the crank, and how real load compares with the sim.
 - **Read:** your notes from step 5.
 - **Check:** smooth by hand first, then by motor. Log the motor current over a few turns and compare its shape with the sim torque plot.
